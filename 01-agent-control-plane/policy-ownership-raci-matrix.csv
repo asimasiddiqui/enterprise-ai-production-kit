@@ -1,0 +1,9 @@
+Control_Plane_Layer,Platform_Team,App_Product_Team,Security_Team,Automated_CI_Runtime_Gate
+Policy distribution and enforcement runtime (sidecars / domain gateways),"Owner (deploy, scale, SLA)",Consumer,Informed / Auditor,Synthetic latency and fail-closed health checks
+Identity propagation (sub + act JWT claims),Owner (SDK and gateway validation),Must pass user context,Approver (token lifetime and alg),Reject calls missing valid sub or act claim
+Tool schema definitions and narrow endpoints,Standards reviewer,Owner (author and version),Reviewer for write/high-risk tools,Schema diff triggers mandatory policy test run
+Tool-level allow rules (Rego / Cedar / OpenFGA),Provides templates and CI harness,Owner (co-located with tool code),Spot auditor,Unit test coverage >= 100% of declared tools
+"Global forbid invariants (PII, cross-tenant, catch-alls)",Enforces bundle priority in runtime,Cannot override,Owner (author and version),Hard-fail CI if forbid bundle is bypassed
+Context hydration cache and revocation bus,Owner (TTL and invalidation SLA),Publishes entity change events,Sets max revocation window SLA,Alert on revocation lag > SLA threshold
+Write and destructive action step-up approval,Provides approval webhook flow,Tags mutating tools in manifest,Defines high-risk action taxonomy,Block unapproved writes at enforcement layer
+Shadow-agent discovery and egress inventory,Enforces network egress routing,Registers new agents in catalog,Monitors unattributed egress logs,Weekly reconciliation of active vs. registered IDs
